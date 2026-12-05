@@ -1,0 +1,53 @@
+# private: recordings, notes about people, chats, personal settings
+classes/
+by-subject/
+people.json
+threads.json
+asks.json
+names.txt
+settings.json
+.backup-*/
+*.log
+.transcribe.log
+.autosummary.log
+.claude-run/
+# big downloads, see README
+models/
+__pycache__/
+ticktick.json
+tasks.json
+.classroom.log
+# personal notes for Claude about this setup — stay on this laptop
+CLAUDE.md
+.venv/
+*.wav
+*.ogg
+.env
+.voice-question.wav
+learned.json
+study/
+chat_events.json
+.attachments/
+.recording.json
+.backup-*
+.claude/
+restored-*/
+promises.json
+understanding.json
+understanding.tmp
+today.json
+today.tmp
+
+# search index for the assistant (copies of the notes; rebuilt when missing)
+.recall.db
+.recall.db-*
+
+# the app's own view choice (simple app on/off)
+view.json
+view.json.tmp
+.recording.tmp
+.env.*
+*.tar.gz
+/*.png
+tasks.json.tmp
+/dist/

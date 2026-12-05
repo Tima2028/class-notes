@@ -1,0 +1,8 @@
+[Unit]
+Description=Class Notes backup (notes snapshot + copy to PC when reachable)
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+ExecStart=/usr/bin/python3 %h/class-notes/backup.py

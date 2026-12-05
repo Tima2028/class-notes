@@ -1,0 +1,6 @@
+# Class Notes: what the app needs (the installer puts these in .venv)
+PyQt6            # the app window
+faster-whisper   # speech to text, on your computer
+numpy
+sounddevice; sys_platform != "linux"      # the microphone on Windows and macOS
+imageio-ffmpeg; sys_platform != "linux"   # audio conversion, so ffmpeg needn't be installed

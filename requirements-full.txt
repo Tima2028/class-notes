@@ -1,0 +1,7 @@
+# Extras (./install.sh --full): the Claude API mode, speaker labels and the voice chat.
+# Speaker labels and the voice also need model files in models/ (see README.md, "Extras").
+-r requirements.txt
+anthropic        # the "Claude API" mode (pay per use with your own key)
+sherpa-onnx      # "Speaker 1 / Speaker 2" labels and voice hints
+piper-tts        # voice chat (Talk)
+kokoro-onnx      # a more natural voice for Talk

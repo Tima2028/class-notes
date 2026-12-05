@@ -1,0 +1,12 @@
+[Unit]
+Description=Class Notes page (localhost:8790)
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/class-notes/ui.py
+Restart=on-failure
+# a recording started from the page must survive a restart of the page
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target
