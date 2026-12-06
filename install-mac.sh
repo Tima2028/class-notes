@@ -117,4 +117,4 @@ echo "OK"
 say "Done! Class Notes is opening. Next time, open it from Applications or Launchpad."
 echo "The first recording also downloads the speech-to-text model once (about 500 MB)."
 echo "When macOS asks whether Class Notes may use the microphone, click Allow."
-open "$APP"
+[ -n "${CLASSNOTES_NO_START:-}" ] || open "$APP"   # automatic checks: install only

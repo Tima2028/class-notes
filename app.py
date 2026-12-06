@@ -30,7 +30,9 @@ from PyQt6.QtWidgets import (QDialog, QMessageBox, QApplication, QComboBox, QFra
                              QStackedWidget, QSystemTrayIcon, QTextBrowser, QVBoxLayout,
                              QWidget)
 
-API = f"http://localhost:{int(os.environ.get('CLASSNOTE_PORT') or 8790)}"   # same port as ui.py
+# 127.0.0.1, not "localhost": Windows tries IPv6 (::1) first, where the service does not listen,
+# and waits ~2 s on every request before falling back.
+API = f"http://127.0.0.1:{int(os.environ.get('CLASSNOTE_PORT') or 8790)}"   # same port as ui.py
 # SIMPLE APP (2026-12-05: "make the app as simple and convenient as possible"; kept: recording + text,
 # AI notes, Study + Cards). Hidden in simple mode: the chat box / Talk / photo, Quiz me, New chat, People,
 # Situations, Subjects and their options. Nothing is deleted: Options -> "Simple app" brings it all back.
@@ -4817,6 +4819,15 @@ def main():
                                 room_above_headings(b.document())))
     window.restyle()
     window.load_reader(force=True)
+    shots = os.environ.get("CLASSNOTE_SHOTS")
+    if shots:   # automatic check (CI): save every open window, the welcome included, then quit
+        def save_all():
+            for number, widget in enumerate(QApplication.topLevelWidgets()):
+                if widget.isVisible():
+                    name = widget.__class__.__name__
+                    widget.grab().save(str(Path(shots) / f"{number:02d}-{name}.png"))
+            os._exit(0)   # a modal welcome dialog would keep app.quit() from ending the loop
+        QTimer.singleShot(int(os.environ.get("CLASSNOTE_SHOTS_AFTER") or 8000), save_all)
     if "--shot" in sys.argv:
         window.shot = True
         window.tray.hide()

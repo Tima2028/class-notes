@@ -3,11 +3,12 @@
 # Easiest: double-click "Install Class Notes.bat" (it runs this file).
 # Or in PowerShell:  powershell -ExecutionPolicy Bypass -File install-windows.ps1
 #   -Uninstall    remove the shortcuts (your recordings and notes stay in the folder)
+#   -NoStart      install only: do not open the app and never wait for Enter (automatic checks)
 #
 # What it does: finds Python 3.10+ (installs Python 3.12 for you if there is none),
 # copies the app to %USERPROFILE%\ClassNotes, installs its packages into a private .venv
 # folder there, adds Class Notes to the Start menu and the desktop, and opens it.
-param([switch]$Uninstall)
+param([switch]$Uninstall, [switch]$NoStart)
 # "Continue": native programs (py, pip) write notes to stderr, which "Stop" would turn into
 # errors in Windows PowerShell 5.1; failures are checked with $LASTEXITCODE / -ErrorAction instead.
 $ErrorActionPreference = "Continue"
@@ -19,7 +20,11 @@ $StartLnk = Join-Path ([Environment]::GetFolderPath("Programs")) "Class Notes.ln
 $DeskLnk  = Join-Path ([Environment]::GetFolderPath("Desktop")) "Class Notes.lnk"
 
 function Say($text)  { Write-Host ""; Write-Host $text -ForegroundColor Cyan }
-function Fail($text) { Write-Host ""; Write-Host $text -ForegroundColor Red; Read-Host "Press Enter to close"; exit 1 }
+function Fail($text) {
+    Write-Host ""; Write-Host $text -ForegroundColor Red
+    if (-not $NoStart) { Read-Host "Press Enter to close" }
+    exit 1
+}
 
 if ($Uninstall) {
     Remove-Item -LiteralPath $StartLnk, $DeskLnk -ErrorAction SilentlyContinue
@@ -107,6 +112,7 @@ foreach ($path in $StartLnk, $DeskLnk) {
 }
 Write-Host "OK"
 
+if ($NoStart) { Say "Done! Installed in $Target."; exit 0 }
 Say "Done! Class Notes is opening. Next time, open it from the Start menu or the desktop."
 Write-Host "The first recording also downloads the speech-to-text model once (about 500 MB)."
 Write-Host "If Windows asks whether Class Notes may use the microphone, click Allow."
